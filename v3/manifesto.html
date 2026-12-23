@@ -44,14 +44,6 @@
     top: 0;
     z-index: 100;
   }
-  .h-inner {
-    max-width: var(--max-w);
-    margin: 0 auto;
-    padding: 0.85rem 2rem;
-    display: flex;
-    justify-content: space-between;
-    align-items: baseline;
-  }
   .wm {
     font-family: var(--serif);
     font-size: 1.05rem;
@@ -61,7 +53,6 @@
     letter-spacing: -0.02em;
   }
   .wm:hover { color: var(--red); }
-  nav { display: flex; gap: 1.6rem; }
   nav a {
     font-family: var(--mono);
     font-size: 0.62rem;
@@ -174,11 +165,11 @@
 
   @media (max-width: 600px) {
     html { font-size: 17px; }
-    .h-inner { flex-direction: column; gap: 0.4rem; }
     .manifesto { padding: 2.5rem 1.5rem 3rem; }
     .manifesto h1 { font-size: 1.8rem; }
   }
 </style>
+<link rel="stylesheet" href="navigation.css">
 </head>
 <body>
 
@@ -187,6 +178,7 @@
     <a href="index.html" class="wm">Renaissance.Engineer</a>
     <nav>
       <a href="index.html#directory">Directory</a>
+      <a href="paths.html">Paths</a>
       <a href="visions.html">Visions</a>
       <a href="showcase.html">Showcase</a>
       <a href="feed.html">Feed</a>
@@ -297,6 +289,8 @@
     <a href="index.html#directory">View the directory</a>
     &nbsp;&nbsp;&nbsp;
     <a href="index.html#join">Add yourself</a>
+    &nbsp;&nbsp;&nbsp;
+    <a href="paths.html">Start a path</a>
   </div>
 
 </article>

@@ -31,10 +31,8 @@
   a:hover { color: var(--red); }
 
   header { border-bottom: 1px solid var(--ink-08); background: var(--surface); position: fixed; top: 0; left: 0; right: 0; z-index: 100; }
-  .h-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.85rem 2rem; display: flex; justify-content: space-between; align-items: baseline; }
   .wm { font-size: 1.05rem; font-weight: 500; text-decoration: none; color: var(--ink); letter-spacing: -0.02em; }
   .wm:hover { color: var(--red); }
-  nav { display: flex; gap: 1.4rem; }
   nav a { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; text-decoration: none; color: var(--ink-50); }
   nav a:hover { color: var(--red); }
   nav a.active { color: var(--red); }
@@ -50,7 +48,7 @@
   /* ===== VIEW SWITCHER ===== */
   .view-bar {
     position: fixed;
-    top: 58px;
+    top: var(--header-height, 58px);
     left: 50%;
     transform: translateX(-50%);
     z-index: 90;
@@ -81,14 +79,14 @@
   /* ===== FILTER PANEL ===== */
   .filter-panel {
     position: fixed;
-    top: 58px;
+    top: var(--header-height, 58px);
     right: 0;
     z-index: 80;
     background: var(--surface);
     border-left: 1px solid var(--ink-08);
     border-bottom: 1px solid var(--ink-08);
     padding: 0.6rem 0.8rem;
-    max-height: calc(100vh - 58px);
+    max-height: calc(100vh - var(--header-height, 58px));
     overflow-y: auto;
     width: 180px;
     transform: translateX(100%);
@@ -157,7 +155,7 @@
   /* ===== DETAIL SIDEBAR ===== */
   .detail-panel {
     position: fixed;
-    top: 58px; right: 0; bottom: 0;
+    top: var(--header-height, 58px); right: 0; bottom: 0;
     width: 300px;
     background: var(--surface);
     border-left: 1px solid var(--ink-08);
@@ -266,13 +264,12 @@
   .controls button.active { color: var(--red); border-color: var(--red); background: var(--red-light); }
 
   @media (max-width: 600px) {
-    .h-inner { flex-direction: column; gap: 0.4rem; }
-    .view-bar { top: 80px; }
     .legend { bottom: 0.8rem; left: 1rem; font-size: 0.4rem; }
     .controls { bottom: 0.8rem; right: 1rem; }
     .filter-panel { width: 150px; }
   }
 </style>
+<link rel="stylesheet" href="navigation.css">
 </head>
 <body>
 
@@ -281,6 +278,7 @@
     <a href="index.html" class="wm">Renaissance.Engineer</a>
     <nav>
       <a href="index.html#directory">Directory</a>
+      <a href="paths.html">Paths</a>
       <a href="visions.html">Visions</a>
       <a href="showcase.html">Showcase</a>
       <a href="feed.html">Feed</a>
@@ -290,6 +288,12 @@
     </nav>
   </div>
 </header>
+<script>
+  // Reflow the fixed controls if the links wrap or the web fonts load.
+  new ResizeObserver(([entry]) => {
+    document.documentElement.style.setProperty('--header-height', entry.target.offsetHeight + 'px');
+  }).observe(document.querySelector('header'));
+</script>
 
 <div class="view-bar">
   <button class="view-btn" data-view="visions" onclick="setView('visions')">Visions</button>

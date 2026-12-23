@@ -33,10 +33,8 @@
   a:hover { color: var(--red); }
 
   header { border-bottom: 1px solid var(--ink-08); background: var(--surface); position: sticky; top: 0; z-index: 100; }
-  .h-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.85rem 2rem; display: flex; justify-content: space-between; align-items: baseline; }
   .wm { font-size: 1.05rem; font-weight: 500; text-decoration: none; color: var(--ink); letter-spacing: -0.02em; }
   .wm:hover { color: var(--red); }
-  nav { display: flex; gap: 1.6rem; }
   nav a { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.06em; text-decoration: none; color: var(--ink-50); }
   nav a:hover { color: var(--red); }
 
@@ -59,6 +57,8 @@
     letter-spacing: 0.03em;
     margin-top: 0.35rem;
   }
+
+  .intro__path { margin-top: 0.9rem; font-size: 0.95rem; font-weight: 300; color: var(--ink-70); }
 
   /* ===== DIRECTORY ===== */
   .directory {
@@ -329,7 +329,6 @@
 
   @media (max-width: 700px) {
     html { font-size: 16px; }
-    .h-inner { flex-direction: column; gap: 0.4rem; }
 
     /* Directory rows on mobile */
     .person__row {
@@ -370,6 +369,7 @@
     .f-inner { flex-direction: column; gap: 0.3rem; }
   }
 </style>
+<link rel="stylesheet" href="navigation.css">
 </head>
 <body>
 
@@ -378,6 +378,7 @@
     <a href="#" class="wm">Renaissance.Engineer</a>
     <nav>
       <a href="#directory">Directory</a>
+      <a href="paths.html">Paths</a>
       <a href="visions.html">Visions</a>
       <a href="showcase.html">Showcase</a>
       <a href="feed.html">Feed</a>
@@ -392,6 +393,7 @@
 <section class="intro">
   <h1>People who build across <em>boundaries</em></h1>
   <p class="sub">An open directory &middot; Est. 2026</p>
+  <p class="intro__path">Try it yourself. <a href="paths.html">Start with a paper disc</a></p>
 </section>
 
 <section class="directory" id="directory">

@@ -1,0 +1,27 @@
+/* Keep the menu reachable and leave room for it above anchor targets. */
+html { scroll-padding-top: 4rem; }
+header .h-inner {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: .4rem 1rem;
+  max-width: 860px;
+  margin: 0 auto;
+  padding: .85rem 2rem;
+}
+header .wm { white-space: nowrap; }
+header nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0 clamp(.7rem, 2vw, 1.2rem);
+}
+header nav a { line-height: 1.5rem; }
+@media (max-width: 820px) {
+  html { scroll-padding-top: 8rem; }
+  header .h-inner { flex-direction: column; padding: .6rem .85rem .45rem; gap: .12rem; }
+  header nav { column-gap: 1rem; }
+}
+@media (max-width: 540px) {
+  header nav { max-width: 21rem; column-gap: .8rem; }
+}

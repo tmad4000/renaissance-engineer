@@ -32,10 +32,8 @@
   a:hover { color: var(--red); }
 
   header { border-bottom: 1px solid var(--ink-08); background: var(--surface); position: sticky; top: 0; z-index: 100; }
-  .h-inner { max-width: var(--max-w); margin: 0 auto; padding: 0.85rem 2rem; display: flex; justify-content: space-between; align-items: baseline; }
   .wm { font-size: 1.05rem; font-weight: 500; text-decoration: none; color: var(--ink); letter-spacing: -0.02em; }
   .wm:hover { color: var(--red); }
-  nav { display: flex; gap: 1.4rem; }
   nav a { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; text-decoration: none; color: var(--ink-50); }
   nav a:hover { color: var(--red); }
   nav a.active { color: var(--red); }
@@ -206,13 +204,13 @@
 
   @media (max-width: 600px) {
     html { font-size: 16px; }
-    .h-inner { flex-direction: column; gap: 0.4rem; }
     .page { padding: 1.5rem 1.5rem 3rem; }
     .list-item { flex-wrap: wrap; gap: 0.2rem; }
     .list-item__tag { margin-left: 0; }
     .f-inner { flex-direction: column; gap: 0.3rem; }
   }
 </style>
+<link rel="stylesheet" href="navigation.css">
 </head>
 <body>
 
@@ -221,6 +219,7 @@
     <a href="index.html" class="wm">Renaissance.Engineer</a>
     <nav>
       <a href="index.html#directory">Directory</a>
+      <a href="paths.html">Paths</a>
       <a href="visions.html">Visions</a>
       <a href="showcase.html">Showcase</a>
       <a href="feed.html">Feed</a>
