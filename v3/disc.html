@@ -1,0 +1,899 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Paper disc experiment &mdash; Renaissance.Engineer</title>
+<meta name="description" content="Repaint a spinning paper disc, hand it to someone who can change it, and plan your own path across disciplines.">
+<link rel="canonical" href="https://renaissance.engineer/disc.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Renaissance.Engineer">
+<meta property="og:title" content="Paper disc experiment &mdash; Renaissance.Engineer">
+<meta property="og:description" content="Repaint a spinning paper disc, hand it to someone who can change it, and plan your own path across disciplines.">
+<meta property="og:url" content="https://renaissance.engineer/disc.html">
+<meta property="og:image" content="https://renaissance.engineer/disc.png">
+<meta property="og:image:alt" content="A paper disc painted in four concentric rings next to the experiment title">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Paper disc experiment — Renaissance.Engineer">
+<meta name="twitter:description" content="Explore six ways to work across disciplines. Start with a paper disc.">
+<meta name="twitter:image" content="https://renaissance.engineer/disc.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;0,6..72,500;0,6..72,600;1,6..72,300;1,6..72,400;1,6..72,500&family=DM+Mono:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --ink: #111;
+    --ink-70: #3a3a3a;
+    --ink-50: #666;
+    --ink-30: #999;
+    --ink-15: #ccc;
+    --ink-08: #e4e4e4;
+    --bg: #fafafa;
+    --surface: #fff;
+    --red: #b33a2b;
+    --red-light: rgba(179, 58, 43, 0.06);
+    --serif: 'Newsreader', 'Georgia', serif;
+    --mono: 'DM Mono', 'Courier New', monospace;
+    --max-w: 860px;
+  }
+  @media screen {
+    :root[data-theme="dark"] {
+      color-scheme: dark;
+      --ink: #f6f3ed; --ink-70: #dbd6cd; --ink-50: #bfbbb5; --ink-30: #aaa6a0;
+      --ink-15: #656460; --ink-08: #3a3937; --bg: #181817; --surface: #212120;
+      --red: #ff9883; --red-light: #402d29;
+    }
+  }
+  .theme, #theme { font: 0.65rem var(--mono); color: var(--ink-50); }
+  #theme { padding: 0.25rem; background: var(--surface); border: 1px solid var(--ink-15); }
+  *, *::before, *::after { margin: 0; padding: 0; box-sizing: border-box; }
+  html { font-size: 17px; scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { font-family: var(--serif); color: var(--ink); background: var(--bg); line-height: 1.65; }
+  ::selection { background: var(--red); color: #fff; }
+  a { color: var(--ink); }
+  a:hover { color: var(--red); }
+  [hidden] { display: none !important; }
+  :focus-visible { outline: 2px solid var(--red); outline-offset: 3px; }
+
+  header { border-bottom: 1px solid var(--ink-08); background: var(--surface); position: sticky; top: 0; z-index: 100; }
+  .wm { font-size: 1.05rem; font-weight: 500; text-decoration: none; color: var(--ink); letter-spacing: -0.02em; }
+  .wm:hover { color: var(--red); }
+  nav a { font-family: var(--mono); font-size: 0.6rem; letter-spacing: 0.06em; text-decoration: none; color: var(--ink-50); }
+  nav a:hover { color: var(--red); }
+  nav a.active { color: var(--red); }
+
+  main { max-width: var(--max-w); margin: 0 auto; padding: 2.8rem 2rem 4rem; }
+  h1 { font-size: clamp(1.6rem, 3.6vw, 2.3rem); font-weight: 300; line-height: 1.2; letter-spacing: -0.025em; }
+  h1 em, h2 em { font-weight: 500; font-style: italic; color: var(--red); }
+  h2 { font-size: 1.5rem; font-weight: 300; line-height: 1.25; letter-spacing: -0.02em; }
+  .lede { max-width: 36rem; margin-top: 0.9rem; font-weight: 300; color: var(--ink-70); }
+  .lede + .lede { margin-top: 0.7rem; }
+  .section { margin-top: 3.5rem; padding-top: 2.4rem; border-top: 1px solid var(--ink-08); }
+  .label { font-family: var(--mono); font-size: 0.62rem; letter-spacing: 0.04em; color: var(--ink-50); }
+  .fine { font-size: 0.8rem; font-weight: 300; color: var(--ink-50); line-height: 1.5; }
+
+  .btn {
+    font-family: var(--mono); font-size: 0.66rem; letter-spacing: 0.04em; line-height: 1.3;
+    min-height: 2.6rem; padding: 0.6rem 1.1rem; cursor: pointer;
+    color: var(--surface); background: var(--ink); border: 1px solid var(--ink);
+    transition: background 0.15s, border-color 0.15s, color 0.15s;
+  }
+  .btn:hover { background: var(--red); border-color: var(--red); }
+  .btn--quiet { color: var(--ink-70); background: transparent; border-color: var(--ink-15); }
+  .btn--quiet:hover { color: var(--red); background: var(--red-light); border-color: var(--red); }
+  .btn-row { display: flex; flex-wrap: wrap; gap: 0.6rem; }
+  textarea, input[type="text"] {
+    width: 100%; font-family: var(--serif); font-size: 1rem; line-height: 1.5; color: var(--ink);
+    background: var(--surface); border: 1px solid var(--ink-15); border-radius: 0; padding: 0.55rem 0.7rem;
+  }
+  textarea { resize: vertical; }
+  textarea:focus, input[type="text"]:focus { outline: 2px solid var(--red); outline-offset: 0; border-color: var(--red); }
+  .status { min-height: 1.5em; font-size: 0.85rem; font-style: italic; color: var(--red); }
+
+  /* ===== WORKBENCH ===== */
+  .handoff { margin-top: 2rem; padding-left: 1rem; border-left: 2px solid var(--red); max-width: 38rem; }
+  .handoff h2 { font-size: 1.15rem; font-weight: 500; letter-spacing: -0.01em; }
+  .handoff p { font-weight: 300; color: var(--ink-70); overflow-wrap: anywhere; }
+  .handoff .note { font-style: italic; }
+
+  .bench { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); gap: 2.4rem; margin-top: 1.8rem; align-items: start; }
+  .bench__disc { position: sticky; top: 4.5rem; }
+  .disc { display: block; width: 100%; height: auto; overflow: visible; touch-action: manipulation; }
+  :root[data-theme="dark"] .disc, :root[data-theme="dark"] .lineage svg {
+    border-radius: 50%; outline: 1px solid var(--ink-15);
+  }
+  .cell { cursor: pointer; stroke: rgba(17, 17, 17, 0.12); stroke-width: 0.5; }
+  .cell:hover { stroke: var(--ink); stroke-width: 1.2; }
+  .cell:focus { outline: none; }
+  .speed { margin-top: 1.1rem; }
+  .speed__top { display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap; }
+  .speed input { width: 100%; height: 2rem; accent-color: var(--red); cursor: pointer; }
+
+  .bench fieldset { border: none; margin-bottom: 1.3rem; }
+  .bench legend { margin-bottom: 0.45rem; }
+  .swatches { display: grid; grid-template-columns: repeat(6, 1fr); gap: 0.4rem; }
+  .swatch { cursor: pointer; text-align: center; }
+  .swatch i { display: block; height: 2.4rem; border: 1px solid rgba(17, 17, 17, 0.2); box-shadow: 0 0 0 0 var(--ink); transition: box-shadow 0.12s; }
+  .swatch span { display: block; margin-top: 0.3rem; font-family: var(--mono); font-size: 0.58rem; color: var(--ink-50); }
+  .swatch input:checked + i { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--ink); }
+  .swatch input:checked ~ span { color: var(--ink); }
+  .choices { display: flex; }
+  .choice { flex: 1; cursor: pointer; }
+  .choice span {
+    display: flex; align-items: center; justify-content: center; min-height: 2.4rem;
+    font-family: var(--mono); font-size: 0.66rem; color: var(--ink-50); background: var(--surface);
+    border: 1px solid var(--ink-15); margin-left: -1px;
+  }
+  .choice:first-child span { margin-left: 0; }
+  .choice:hover span { color: var(--red); }
+  .choice input:checked + span { color: var(--surface); background: var(--ink); border-color: var(--ink); }
+  .swatch input, .choice input { position: absolute; opacity: 0; width: 1px; height: 1px; }
+  .swatch, .choice { position: relative; }
+  .swatch input:focus-visible + i, .choice input:focus-visible + span { outline: 2px solid var(--red); outline-offset: 4px; z-index: 1; }
+
+  .facts { border-top: 1px solid var(--ink-08); }
+  .facts div { padding: 0.7rem 0; border-bottom: 1px solid var(--ink-08); }
+  .facts dd { font-size: 1.15rem; line-height: 1.35; margin-top: 0.1rem; }
+  .facts + .fine { margin-top: 0.7rem; }
+
+  .lineage { margin-top: 2.6rem; }
+  .lineage ol { list-style: none; display: flex; flex-wrap: wrap; gap: 1.6rem 2.6rem; margin-top: 1rem; }
+  .lineage li { position: relative; width: 8rem; }
+  .lineage li + li::before { content: '\2192'; position: absolute; left: -1.85rem; top: 3.1rem; color: var(--ink-30); }
+  .lineage li svg { display: block; width: 100%; height: auto; }
+  .lineage li .label { margin-top: 0.5rem; }
+  .lineage__sum { margin-top: 1rem; max-width: 36rem; font-weight: 300; color: var(--ink-70); }
+
+  .pass { display: grid; grid-template-columns: 1fr 1fr; gap: 2.4rem; margin-top: 2.4rem; }
+  .pass h3 { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; }
+  .pass p { font-weight: 300; color: var(--ink-70); margin: 0.3rem 0 0.9rem; font-size: 0.95rem; }
+  .pass label { display: block; margin-bottom: 0.3rem; }
+  .pass textarea { margin-bottom: 0.7rem; }
+  .pass input { font-family: var(--mono); font-size: 0.75rem; margin-top: 0.8rem; }
+  .pass p.fine { margin: 0.7rem 0 0; font-size: 0.8rem; color: var(--ink-50); }
+
+  /* ===== STORY ===== */
+  .story { list-style: none; display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; margin-top: 1.8rem; }
+  .story li { border-top: 2px solid var(--ink); padding-top: 0.8rem; }
+  .story li:last-child { border-top-color: var(--red); }
+  .story h3 { font-size: 1.1rem; font-weight: 500; letter-spacing: -0.01em; margin-top: 0.2rem; }
+  .story p:not(.label) { font-size: 0.95rem; font-weight: 300; color: var(--ink-70); line-height: 1.55; margin-top: 0.3rem; }
+
+  /* ===== ROAD ===== */
+  .road { list-style: none; margin-top: 1.8rem; }
+  .move { display: grid; grid-template-columns: 3rem minmax(0, 1fr); padding: 0 0 2.4rem; position: relative; }
+  .move::before { content: ''; position: absolute; left: 0.95rem; top: 2.2rem; bottom: 0.2rem; width: 1px; background: var(--ink-15); }
+  .move:last-child::before { display: none; }
+  .move__n {
+    width: 1.95rem; height: 1.95rem; border: 1px solid var(--red); border-radius: 50%;
+    display: flex; align-items: center; justify-content: center; font-family: var(--mono); font-size: 0.7rem; color: var(--red);
+  }
+  .move h3 { font-size: 1.25rem; font-weight: 500; letter-spacing: -0.015em; line-height: 1.5; }
+  .move__do { max-width: 36rem; margin-top: 0.2rem; }
+  .move__eg { max-width: 36rem; margin-top: 0.7rem; font-size: 0.93rem; font-weight: 300; color: var(--ink-70); }
+  .gains { display: grid; grid-template-columns: 1fr 1fr; gap: 1.6rem; margin-top: 0.9rem; max-width: 40rem; }
+  .gains dd { font-size: 0.95rem; font-style: italic; line-height: 1.45; color: var(--ink-70); }
+  .move details { margin-top: 0.9rem; max-width: 36rem; }
+  .move summary { display: inline-block; cursor: pointer; padding: 0.4rem 0; font-family: var(--mono); font-size: 0.66rem; color: var(--ink-50); list-style: none; }
+  .move summary::-webkit-details-marker { display: none; }
+  .move summary::before { content: '+ '; color: var(--red); }
+  .move details[open] summary::before { content: '\2212 '; }
+  .move summary:hover { color: var(--red); }
+  .tick { display: flex; align-items: center; gap: 0.5rem; min-height: 2.4rem; font-size: 0.88rem; color: var(--ink-50); cursor: pointer; }
+  .tick input { width: 1.05rem; height: 1.05rem; accent-color: var(--red); }
+
+  .shared { border: 1px solid var(--ink-08); background: var(--surface); padding: 1.4rem; }
+  .shared h3 { font-size: 1.1rem; font-weight: 500; }
+  .shared pre { font-family: var(--serif); font-size: 0.95rem; line-height: 1.55; white-space: pre-wrap; overflow-wrap: anywhere; color: var(--ink-70); margin: 0.6rem 0 1rem; }
+
+  .onward { max-width: 36rem; margin-top: 0.8rem; font-weight: 300; color: var(--ink-70); }
+
+  footer { border-top: 1px solid var(--ink-08); background: var(--surface); }
+  .f-inner { max-width: var(--max-w); margin: 0 auto; padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: baseline; }
+  .f-inner span { font-family: var(--mono); font-size: 0.55rem; color: var(--ink-30); }
+
+  @media (max-width: 760px) {
+    html { font-size: 16px; }
+    main { padding: 2rem 1.5rem 3rem; }
+    .bench, .pass, .story { grid-template-columns: minmax(0, 1fr); gap: 1.8rem; }
+    .bench__disc { position: static; max-width: 26rem; width: 100%; margin: 0 auto; }
+    .lineage ol { gap: 1.4rem 1.8rem; }
+    .lineage li { width: calc((100% - 3.6rem) / 3); }
+    .lineage li + li::before { left: -1.4rem; top: 1.6rem; }
+    .move { grid-template-columns: 2.7rem minmax(0, 1fr); }
+    .f-inner { flex-direction: column; gap: 0.3rem; }
+  }
+  @media (max-width: 480px) {
+    .gains { grid-template-columns: 1fr; gap: 0.6rem; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+  }
+
+  /* ===== PRINTED DISC ===== */
+  #printSheet { display: none; }
+  @media print {
+    .move details, .shared, .pass, #handNote, .theme { display: none !important; }
+    body.printing-disc { background: #fff; }
+    body.printing-disc > *:not(#printSheet) { display: none !important; }
+    body.printing-disc #printSheet { display: block; font-size: 11pt; line-height: 1.45; color: #000; }
+    #printSheet svg { display: block; margin: 0 auto 8mm; print-color-adjust: exact; -webkit-print-color-adjust: exact; }
+    #printSheet h2 { font-size: 16pt; margin-bottom: 2mm; }
+    #printSheet ol { padding-left: 6mm; margin-bottom: 5mm; }
+    #printSheet .rule { width: 50mm; border-top: 0.4mm solid #000; margin-bottom: 1mm; }
+    #printSheet .blank { border-bottom: 0.2mm solid #666; height: 9mm; font-size: 9pt; color: #444; }
+  }
+</style>
+<link rel="stylesheet" href="navigation.css">
+</head>
+<body>
+
+<header>
+  <div class="h-inner">
+    <a href="index.html" class="wm">Renaissance.Engineer</a>
+    <nav>
+      <a href="index.html#directory">Directory</a>
+      <a href="paths.html">Paths</a>
+      <a href="visions.html">Visions</a>
+      <a href="showcase.html">Showcase</a>
+      <a href="feed.html">Feed</a>
+      <a href="lists.html">Lists</a>
+      <a href="graph.html">Graph</a>
+      <a href="manifesto.html">Manifesto</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <p class="label" style="margin-bottom:1rem"><a href="paths.html">Learning paths</a> &nbsp; / &nbsp; Paper disc experiment</p>
+  <h1>Make something another person can <em>change</em></h1>
+  <p class="lede">What does painting have to do with physics? Paint a paper disc, spin it and pass it on. Or <a href="#path" id="skip">plan a path for your own project</a>.</p>
+
+  <section aria-labelledby="handTitle">
+    <div class="handoff">
+      <h2 id="handTitle">This disc is yours to change</h2>
+      <p id="handText">As the disc spins faster, the outer ring blends into one color first.</p>
+      <p class="note" id="handNote">Can you make the inner ring blend sooner?</p>
+      <p id="handHome" hidden><a href="disc.html">Go to the starter disc instead</a></p>
+    </div>
+
+    <div class="bench">
+      <div class="bench__disc">
+        <svg class="disc" id="disc" viewBox="-100 -100 200 200" role="group" aria-label="Paintable disc, 4 rings of 12 patches. Arrow keys move between patches. Space or Enter paints.">
+          <g id="spinner"></g>
+          <g id="blend" pointer-events="none" aria-hidden="true"></g>
+        </svg>
+        <div class="speed">
+          <div class="speed__top">
+            <label class="label" for="rpm">Speed</label>
+            <span class="label" id="rpmText">Still</span>
+          </div>
+          <input type="range" id="rpm" min="0" max="4000" step="50" value="0">
+          <div class="btn-row">
+            <button type="button" class="btn" id="pull">Pull the string</button>
+            <button type="button" class="btn btn--quiet" id="reset">Undo all my changes</button>
+          </div>
+          <p class="fine" style="margin-top:0.7rem">The picture turns slowly to avoid flashing. The blended colors are calculated for the speed shown.</p>
+        </div>
+      </div>
+
+      <div>
+        <fieldset>
+          <legend class="label">Paint with</legend>
+          <div class="swatches" id="swatches"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Repeat each patch around the ring</legend>
+          <div class="choices" id="repeats"></div>
+        </fieldset>
+        <fieldset>
+          <legend class="label">Disc width</legend>
+          <div class="choices" id="sizes"></div>
+        </fieldset>
+        <dl class="facts" aria-live="polite">
+          <div><dt class="label">Speed that blends every ring</dt><dd id="factSpeed"></dd></div>
+          <div><dt class="label">Energy to reach it</dt><dd id="factEnergy"></dd></div>
+        </dl>
+        <p class="fine">Repeat a pattern twice around the ring and it blends at half the speed. Go from 60 to 80 mm and the same speed takes about three times the energy. Your choice of pattern changes how much work your hands must do.</p>
+        <p class="fine" style="margin-top:0.5rem">These are estimates. They assume flicker disappears at about 60 repeats a second, the same card for every size, and no air drag.</p>
+      </div>
+    </div>
+
+    <div class="lineage">
+      <p class="label">Where this disc has been</p>
+      <ol id="lineage"></ol>
+      <p class="lineage__sum" id="lineageSum" aria-live="polite"></p>
+    </div>
+
+    <div class="pass">
+      <div>
+        <h3>Hand it on</h3>
+        <p>The link holds your disc and the one you started from. Whoever opens it can repaint yours and pass theirs along.</p>
+        <label class="label" for="note">A note for the next person (optional)</label>
+        <textarea id="note" rows="2" maxlength="140" placeholder="What should they try?"></textarea>
+        <button type="button" class="btn" id="makeLink">Copy a link to my disc</button>
+        <input type="text" id="link" readonly hidden aria-label="Link to your disc">
+        <p class="status" id="linkStatus" role="status"></p>
+        <p class="status" id="draftStatus" role="status" hidden>This browser could not save the disc. Copy its link before leaving.</p>
+        <p class="fine">Anyone with this link can see both designs and your message. Your project notes stay separate.</p>
+      </div>
+      <div>
+        <h3>Make it real</h3>
+        <p>Print it at full size, glue it to stiff card, and thread a loop of string through the two holes. The sheet has instructions and room for the next maker to write what they changed.</p>
+        <button type="button" class="btn btn--quiet" id="print">Print the disc</button>
+        <p class="fine">Each time the string runs out, the disc stops and turns back. Your drawing reappears for a moment.</p>
+      </div>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="storyTitle">
+    <h2 id="storyTitle">A spinning toy became a <em>centrifuge</em></h2>
+    <ol class="story">
+      <li>
+        <p class="label">The toy</p>
+        <h3>Whirligig</h3>
+        <p>A disc on a twisted loop of string. Pull the ends and it spins, slows, and winds itself up again.</p>
+      </li>
+      <li>
+        <p class="label">The first change</p>
+        <h3><a href="https://www.nature.com/articles/s41551-016-0009" target="_blank" rel="noopener">Paperfuge</a></h3>
+        <p>Saad Bhamla and his colleagues worked out the physics and built a 20-cent paper centrifuge. It separates blood plasma in 90 seconds without electricity.</p>
+      </li>
+      <li>
+        <p class="label">The next change</p>
+        <h3><a href="https://doi.org/10.1371/journal.pbio.3000251" target="_blank" rel="noopener">3D-Fuge</a></h3>
+        <p>A team including Bhamla used a 3D printer to make a version that holds larger samples. The team used it in a Peruvian rainforest and in a high school science program.</p>
+      </li>
+    </ol>
+    <p class="lede">Each step took new skill from the people who made it. Each also opened the job to people the last version hadn&rsquo;t suited. To see whether a society is gaining a capability, look for the second change. Someone understood the first thing well enough to make it do something new.</p>
+  </section>
+
+  <section class="section" id="path" aria-labelledby="roadTitle">
+    <h2 id="roadTitle" tabindex="-1">A path for your own <em>work</em></h2>
+    <p class="lede">Pick one of these six steps and try it on a project you care about. Return to any step as your work changes. Each example illustrates a skill through someone&rsquo;s published work.</p>
+    <p class="lede">You can keep notes as you go. They are saved only in this browser, and clearing its data will remove them.</p>
+    <ol class="road" id="road"></ol>
+
+    <div class="shared">
+      <h3>What you&rsquo;d share</h3>
+      <pre id="preview"></pre>
+      <div class="btn-row">
+        <button type="button" class="btn" id="copyNotes">Copy the text</button>
+        <button type="button" class="btn btn--quiet" id="saveNotes">Save as a file</button>
+        <button type="button" class="btn btn--quiet" id="eraseNotes">Erase all my notes</button>
+      </div>
+      <p class="status" id="noteStatus" role="status"></p>
+    </div>
+  </section>
+
+  <section class="section" aria-labelledby="onTitle">
+    <h2 id="onTitle">When there is something to <em>show</em></h2>
+    <p class="onward"><a href="showcase.html#submit">Submit the project</a> to the showcase and say who has changed it since. If somebody else&rsquo;s work gave you your start, <a href="index.html#nominateForm">nominate them</a> for the directory. Both forms open an email for you to check and send.</p>
+  </section>
+</main>
+
+<footer>
+  <div class="f-inner">
+    <span>renaissance.engineer</span>
+    <span><a href="mailto:jacob+renaissance@ideaflow.io" style="color:var(--ink-30);text-decoration:none">Contact</a></span>
+    <label class="theme">Theme
+      <select id="theme"><option value="system">System</option><option value="light">Light</option><option value="dark">Dark</option></select>
+    </label>
+    <span>Paper disc v3.2 &middot; 2026</span>
+  </div>
+</footer>
+
+<div id="printSheet"></div>
+
+<script>
+const $ = id => document.getElementById(id);
+
+const store = {
+  get(key) { try { return JSON.parse(localStorage.getItem(key)); } catch { return null; } },
+  set(key, value) { try { localStorage.setItem(key, JSON.stringify(value)); return true; } catch { return false; } },
+  remove(key) { try { localStorage.removeItem(key); return true; } catch { return false; } }
+};
+
+const systemDark = matchMedia('(prefers-color-scheme: dark)');
+const theme = $('theme');
+const savedTheme = store.get('re-paths-theme');
+theme.value = ['light', 'dark'].includes(savedTheme) ? savedTheme : 'system';
+function applyTheme() {
+  document.documentElement.dataset.theme = theme.value === 'system'
+    ? (systemDark.matches ? 'dark' : 'light') : theme.value;
+}
+theme.addEventListener('change', () => {
+  store.set('re-paths-theme', theme.value);
+  applyTheme();
+});
+systemDark.addEventListener('change', applyTheme);
+applyTheme();
+
+async function copyText(text) {
+  try { await navigator.clipboard.writeText(text); return true; } catch { return false; }
+}
+
+/* ===== DISC MODEL =====
+   A disc is 49 digits: 4 rings of 12 patches from the center out, then the width. */
+const RINGS = 4, SLICES = 12, CELLS = RINGS * SLICES;
+const HUB = 22, BAND = (99 - HUB) / RINGS;
+const FUSION = 60;
+const SIZES = [60, 80, 100];
+const INKS = [
+  ['Paper', '#f7f1e3'], ['Ink', '#1c1c1c'], ['Red', '#b33a2b'],
+  ['Ochre', '#e0a526'], ['Blue', '#2a5f8a'], ['Green', '#4f8a5b']
+];
+const STARTER = {
+  code: '333333444444' + '222555222555' + '224422442244' + '101010101010' + '1'
+};
+const DRAFTS = 're-paths-discs';
+const validCode = c => typeof c === 'string' && /^[0-5]{48}[0-2]$/.test(c);
+const calm = matchMedia('(prefers-reduced-motion: reduce)');
+
+let handed = STARTER, earlier = null, fromLink = false;
+let cells = [], size = 1;
+let ink = 2, repeat = 1;
+let rpm = 0, dir = 1, angle = 0, pullStart = null, frame = null, lastTime = 0;
+let cursor = (RINGS - 1) * SLICES;
+
+const code = () => cells.join('') + size;
+const ringOf = (list, r) => list.slice(r * SLICES, (r + 1) * SLICES);
+
+function repeatsIn(ring) {
+  for (const step of [1, 2, 3, 4, 6]) {
+    if (ring.every((v, i) => v === ring[(i + step) % SLICES])) return SLICES / step;
+  }
+  return 1;
+}
+// Turns a minute at which a ring blends. A solid ring has nothing to blend.
+function blendSpeed(ring) {
+  const n = repeatsIn(ring);
+  return n === SLICES ? 0 : FUSION * 60 / n;
+}
+function discSpeed(list) {
+  return Math.max(...Array.from({ length: RINGS }, (_, r) => blendSpeed(ringOf(list, r))));
+}
+
+// Spinning averages light, so average in linear light rather than in sRGB values.
+function averageColor(ring) {
+  const sum = [0, 0, 0];
+  ring.forEach(i => {
+    const hex = INKS[i][1];
+    for (let c = 0; c < 3; c++) {
+      const v = parseInt(hex.substr(1 + c * 2, 2), 16) / 255;
+      sum[c] += v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4;
+    }
+  });
+  return 'rgb(' + sum.map(s => {
+    const v = s / ring.length;
+    return Math.round(255 * (v <= 0.0031308 ? v * 12.92 : 1.055 * v ** (1 / 2.4) - 0.055));
+  }).join(',') + ')';
+}
+
+function cellPath(r, s) {
+  const inner = HUB + r * BAND, outer = inner + BAND;
+  const at = (radius, slice) => {
+    const a = (slice * 360 / SLICES - 90) * Math.PI / 180;
+    return (radius * Math.cos(a)).toFixed(3) + ' ' + (radius * Math.sin(a)).toFixed(3);
+  };
+  return `M${at(inner, s)}L${at(outer, s)}A${outer} ${outer} 0 0 1 ${at(outer, s + 1)}L${at(inner, s + 1)}A${inner} ${inner} 0 0 0 ${at(inner, s)}Z`;
+}
+
+function hubSVG(mm) {
+  const x = 800 / mm, hole = 200 / mm; // holes 8 mm apart, 2 mm wide
+  return `<circle r="${HUB}" fill="#fff" stroke="#111" stroke-width="0.5"/>` +
+    [-x, x].map(cx => `<circle cx="${cx}" r="${hole}" fill="#fff" stroke="#111" stroke-width="0.7"/>`).join('');
+}
+
+// Only called with codes that passed validCode or came from this page.
+function discSVG(c, label, attrs = '') {
+  const mm = SIZES[+c[CELLS]];
+  let body = '';
+  for (let i = 0; i < CELLS; i++) {
+    body += `<path d="${cellPath(Math.floor(i / SLICES), i % SLICES)}" fill="${INKS[+c[i]][1]}"/>`;
+  }
+  return `<svg viewBox="-100 -100 200 200" role="img" aria-label="${label}" ${attrs}>${body}<circle r="99" fill="none" stroke="#111" stroke-width="0.6"/>${hubSVG(mm)}</svg>`;
+}
+
+/* ===== DISC VIEW ===== */
+function choiceHTML(name, options, checked, cls, render) {
+  return options.map((o, i) => `<label class="${cls}"><input type="radio" name="${name}" value="${i}"${i === checked ? ' checked' : ''}>${render(o)}</label>`).join('');
+}
+const REPEATS = [1, 2, 3, 4, 6];
+$('swatches').innerHTML = choiceHTML('ink', INKS, ink, 'swatch', o => `<i style="background:${o[1]}"></i><span>${o[0]}</span>`);
+$('repeats').innerHTML = choiceHTML('repeat', REPEATS, 0, 'choice', o => `<span>${o === 1 ? 'Off' : o + '&times;'}</span>`);
+$('sizes').innerHTML = choiceHTML('size', SIZES, size, 'choice', o => `<span>${o} mm</span>`);
+
+$('spinner').innerHTML =
+  Array.from({ length: CELLS }, (_, i) => `<path class="cell" role="button" tabindex="-1" data-i="${i}" d="${cellPath(Math.floor(i / SLICES), i % SLICES)}"/>`).join('') +
+  '<g id="hub" pointer-events="none"></g>' +
+  '<g id="focusMark" pointer-events="none" fill="none" visibility="hidden"><path stroke="#fff" stroke-width="5"/><path stroke="#111" stroke-width="2.2"/></g>';
+$('blend').innerHTML = Array.from({ length: RINGS }, (_, r) =>
+  `<circle r="${HUB + (r + 0.5) * BAND}" fill="none" stroke-width="${BAND + 0.4}" opacity="0"/>`).join('');
+const cellEls = [...document.querySelectorAll('.cell')];
+const blendEls = [...$('blend').children];
+
+function describe(i) {
+  return `Ring ${Math.floor(i / SLICES) + 1} from the center, patch ${i % SLICES + 1}, ${INKS[cells[i]][0].toLowerCase()}`;
+}
+
+function drawDisc() {
+  cellEls.forEach((el, i) => {
+    el.setAttribute('fill', INKS[cells[i]][1]);
+    el.setAttribute('aria-label', describe(i));
+    el.setAttribute('tabindex', i === cursor ? '0' : '-1');
+  });
+  blendEls.forEach((el, r) => el.setAttribute('stroke', averageColor(ringOf(cells, r))));
+  $('hub').innerHTML = hubSVG(SIZES[size]);
+
+  const need = discSpeed(cells);
+  const energy = (SIZES[size] / 60) ** 4 * (need / 3600) ** 2;
+  $('factSpeed').textContent = need ? `About ${need.toLocaleString('en-US')} turns a minute` : 'Every ring is one color already';
+  $('factEnergy').textContent = need
+    ? `${energy < 0.1 ? energy.toFixed(2) : energy.toFixed(1)}\u00d7 a 60 mm disc with no repeats`
+    : 'None';
+  drawLineage(need);
+  drawSpeed();
+}
+
+function drawLineage(need) {
+  const items = [];
+  if (earlier) items.push([earlier, 'Before that']);
+  items.push([handed.code, fromLink ? 'Handed to you' : 'The starter']);
+  items.push([code(), 'Yours']);
+  $('lineage').innerHTML = items.map(([c, label]) => `<li>${discSVG(c, label + ' disc')}<p class="label">${label}</p></li>`).join('');
+
+  const before = [...handed.code].map(Number);
+  const changed = cells.filter((v, i) => v !== before[i]).length;
+  const was = discSpeed(before.slice(0, CELLS));
+  const resized = size !== before[CELLS];
+  let text;
+  if (!changed && !resized) {
+    text = 'Yours still matches the one you were given. Choose a color and tap a patch.';
+  } else {
+    const parts = [];
+    if (changed) parts.push(`repainted ${changed} of ${CELLS} patches`);
+    if (resized) parts.push(`changed the width to ${SIZES[size]} mm`);
+    text = `You ${parts.join(' and ')}. `;
+    const speed = n => n.toLocaleString('en-US');
+    if (need === was) text += need ? `It still needs about ${speed(need)} turns a minute to blend.` : 'Every ring is still one color.';
+    else if (!need) text += 'Every ring is now one color, so there is nothing left to blend.';
+    else text += `It now blends at about ${speed(need)} turns a minute. The one you were given ${was ? `needs ${speed(was)}` : 'has nothing to blend'}.`;
+  }
+  $('lineageSum').textContent = text;
+}
+
+function drawSpeed() {
+  let blended = 0;
+  blendEls.forEach((el, r) => {
+    const n = repeatsIn(ringOf(cells, r));
+    const t = Math.min(1, Math.max(0, (rpm * n / 60 - FUSION / 3) / (FUSION * 2 / 3)));
+    el.setAttribute('opacity', n === SLICES ? 0 : t * t * (3 - 2 * t));
+    if (rpm > 0 && (n === SLICES || t === 1)) blended++;
+  });
+  const shown = Math.round(rpm / 50) * 50;
+  const text = rpm > 0 ? `${shown.toLocaleString('en-US')} turns a minute, ${blended} of ${RINGS} rings blended` : 'Still';
+  $('rpm').value = shown;
+  $('rpm').setAttribute('aria-valuetext', text);
+  $('rpmText').textContent = text;
+  $('pull').textContent = pullStart === null && rpm === 0 ? 'Pull the string' : 'Stop the disc';
+  $('spinner').setAttribute('transform', `rotate(${angle.toFixed(2)})`);
+}
+
+function tick(now) {
+  frame = null;
+  const dt = Math.min(0.05, (now - lastTime) / 1000);
+  lastTime = now;
+  if (pullStart !== null) {
+    const t = (now - pullStart) / 4000;
+    if (t >= 2) { pullStart = null; rpm = 0; }
+    else { dir = t < 1 ? 1 : -1; rpm = Math.max(1, 4000 * Math.sin(Math.PI * (t % 1))); }
+  }
+  // Capped at 0.4 turns a second so high-contrast patterns never flash.
+  if (!calm.matches) angle = (angle + dir * Math.min(rpm / 60, 0.4) * 360 * dt) % 360;
+  drawSpeed();
+  run();
+}
+function run() {
+  if (frame === null && (pullStart !== null || (rpm > 0 && !calm.matches))) frame = requestAnimationFrame(tick);
+}
+function setSpeed(value) {
+  pullStart = null;
+  rpm = value;
+  lastTime = performance.now();
+  drawSpeed();
+  run();
+}
+
+$('rpm').addEventListener('input', e => setSpeed(+e.target.value));
+$('pull').addEventListener('click', () => {
+  if (pullStart !== null || rpm > 0) return setSpeed(0);
+  if (calm.matches) return setSpeed(discSpeed(cells) || 600);
+  pullStart = lastTime = performance.now();
+  rpm = 1;
+  drawSpeed();
+  run();
+});
+
+function changed() {
+  const saved = store.get(DRAFTS);
+  const drafts = saved && typeof saved === 'object' && !Array.isArray(saved) ? saved : {};
+  drafts[handed.code] = code();
+  if (!store.set(DRAFTS, drafts)) $('draftStatus').hidden = false;
+  staleLink();
+  drawDisc();
+}
+function paint(i) {
+  if (rpm > 0 || pullStart !== null) setSpeed(0);
+  const r = Math.floor(i / SLICES);
+  for (let k = 0; k < repeat; k++) cells[r * SLICES + (i % SLICES + k * SLICES / repeat) % SLICES] = ink;
+  cursor = i;
+  changed();
+}
+
+$('spinner').addEventListener('click', e => {
+  const cell = e.target.closest('.cell');
+  if (cell) paint(+cell.dataset.i);
+});
+$('spinner').addEventListener('keydown', e => {
+  const cell = e.target.closest('.cell');
+  if (!cell) return;
+  const i = +cell.dataset.i, r = Math.floor(i / SLICES), s = i % SLICES;
+  let next = null;
+  if (e.key === 'ArrowRight') next = r * SLICES + (s + 1) % SLICES;
+  else if (e.key === 'ArrowLeft') next = r * SLICES + (s + SLICES - 1) % SLICES;
+  else if (e.key === 'ArrowUp') next = Math.min(RINGS - 1, r + 1) * SLICES + s;
+  else if (e.key === 'ArrowDown') next = Math.max(0, r - 1) * SLICES + s;
+  else if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); paint(i); return; }
+  else return;
+  e.preventDefault();
+  cellEls[cursor].setAttribute('tabindex', '-1');
+  cursor = next;
+  cellEls[next].setAttribute('tabindex', '0');
+  cellEls[next].focus();
+});
+$('spinner').addEventListener('focusin', e => {
+  const show = e.target.matches('.cell:focus-visible');
+  if (show && rpm > 0) setSpeed(0); // blended rings would cover the focus mark
+  $('focusMark').setAttribute('visibility', show ? 'visible' : 'hidden');
+  if (show) [...$('focusMark').children].forEach(p => p.setAttribute('d', e.target.getAttribute('d')));
+});
+$('spinner').addEventListener('focusout', () => $('focusMark').setAttribute('visibility', 'hidden'));
+
+$('swatches').addEventListener('change', e => { ink = +e.target.value; });
+$('repeats').addEventListener('change', e => { repeat = REPEATS[+e.target.value]; });
+$('sizes').addEventListener('change', e => { size = +e.target.value; changed(); });
+
+function useCode(c) {
+  cells = [...c.slice(0, CELLS)].map(Number);
+  size = +c[CELLS];
+  document.querySelector(`#sizes input[value="${size}"]`).checked = true;
+}
+$('reset').addEventListener('click', () => {
+  setSpeed(0);
+  useCode(handed.code);
+  changed();
+});
+
+/* ===== HANDING ON ===== */
+function staleLink() {
+  $('link').hidden = true;
+  $('linkStatus').textContent = '';
+}
+$('note').addEventListener('input', staleLink);
+$('makeLink').addEventListener('click', async () => {
+  const data = new URLSearchParams({ d: code(), p: handed.code });
+  const note = $('note').value.trim();
+  if (note) data.set('n', note);
+  const url = location.href.split(/[?#]/)[0] + '#' + data;
+  $('link').value = url;
+  $('link').hidden = false;
+  if (await copyText(url)) {
+    $('linkStatus').textContent = 'Link copied. Send it to someone.';
+  } else {
+    $('link').focus();
+    $('link').select();
+    $('linkStatus').textContent = 'Copy the link above and send it to someone.';
+  }
+});
+
+function readLink() {
+  const data = new URLSearchParams(location.hash.slice(1));
+  if (!validCode(data.get('d'))) return false;
+  handed = { code: data.get('d'), note: (data.get('n') || '').slice(0, 140) };
+  earlier = validCode(data.get('p')) ? data.get('p') : null;
+  fromLink = true;
+  $('handTitle').textContent = 'Someone handed you this disc';
+  $('handText').textContent = 'Choose a color and paint a patch. What would you change for the next person?';
+  $('handNote').textContent = handed.note ? '“' + handed.note + '”' : '';
+  $('handHome').hidden = false;
+  return true;
+}
+function openDisc() {
+  const draft = (store.get(DRAFTS) || {})[handed.code];
+  useCode(validCode(draft) ? draft : handed.code);
+  staleLink();
+  setSpeed(0);
+  drawDisc();
+}
+// Keep the incoming disc fragment intact when jumping to the worksheet.
+$('skip').addEventListener('click', e => {
+  if (!fromLink) return;
+  e.preventDefault();
+  $('roadTitle').focus({ preventScroll: true });
+  $('path').scrollIntoView();
+});
+window.addEventListener('hashchange', () => {
+  if (readLink()) {
+    $('note').value = '';
+    openDisc();
+  } else if (fromLink) {
+    // Back to the starter disc. Restore its instructions and local draft.
+    location.reload();
+  }
+});
+
+$('print').addEventListener('click', () => {
+  const mm = SIZES[size];
+  $('printSheet').innerHTML = discSVG(code(), 'Disc to cut out', `style="width:${mm}mm;height:${mm}mm"`) + `
+    <h2>A disc to spin, change and hand on</h2>
+    <ol>
+      <li>Glue the disc to stiff card, such as a cereal box. Cut it out.</li>
+      <li>Pierce the two small holes in the center.</li>
+      <li>Thread about a meter of string through both holes and tie the ends to make a loop.</li>
+      <li>Hold one end of the loop in each hand with the disc in the middle. Swing the disc round to twist the string.</li>
+      <li>Pull your hands apart, then ease off as the string winds back. Keep a steady rhythm.</li>
+    </ol>
+    <p>Keep the spinning disc away from faces and hair.</p>
+    <div style="margin:5mm 0"><div class="rule"></div>This line should measure 50 mm. If it doesn&rsquo;t, print at 100% scale.</div>
+    <div class="blank">Made by</div>
+    <div class="blank">Changed by</div>
+    <div class="blank">What they changed</div>
+    <p style="margin-top:4mm">renaissance.engineer/disc.html</p>`;
+  document.body.classList.add('printing-disc');
+  window.print();
+});
+window.addEventListener('afterprint', () => document.body.classList.remove('printing-disc'));
+
+/* ===== THE ROAD ===== */
+const MOVES = [
+  {
+    title: 'Follow a question',
+    todo: 'Pick something you keep noticing. Write it as a question that a test, a sketch or a conversation could begin to answer.',
+    eg: 'Saad Bhamla&rsquo;s lab studied how <a href="https://bhamla.com/project-blog/rhagovelia" target="_blank" rel="noopener">ripple bugs</a> steer through fast streams. Surface tension helps fans on their middle legs open and close. The team built a tiny robot with similar fans.',
+    you: 'You can say what you want to find out.',
+    others: 'Someone holding part of the answer can recognize your question.'
+  },
+  {
+    title: 'Get good at one craft it needs',
+    todo: 'Finish something small in that craft. Show it to a person who practices it and ask what they would fix.',
+    eg: 'Nicole Hsing <a href="https://www.entrepreneur.com/en-au/women-entrepreneur/from-solo-founder-to-visionary-ceo-leading-arcarae-ai/496701" target="_blank" rel="noopener">taught herself</a> AI research, software development and design in order to build Arcarae. Her project gave her a reason to study all three.',
+    you: 'You can spot weak work in one field, including your own.',
+    others: 'There is one more person to ask for help.'
+  },
+  {
+    title: 'Carry an idea into another medium',
+    todo: 'Take one idea from your craft and express it in a different one. Write down what refused to fit. That list is worth keeping.',
+    eg: 'For <a href="https://s-z.carrd.co/" target="_blank" rel="noopener">Emergent Vessels</a>, Stephanie Zhang prints sculptures with living inks. The organisms keep shaping the work after the printer stops.',
+    you: 'You can explain the idea in two vocabularies.',
+    others: 'People from two fields have the same object to talk about.'
+  },
+  {
+    title: 'Make something both crafts change',
+    todo: 'Build a thing where a decision in one craft forces a decision in the other. On the disc, the pattern you paint determines how fast the colors blend.',
+    eg: 'In Neri Oxman&rsquo;s <a href="https://oxman.com/projects/eden" target="_blank" rel="noopener">Eden</a>, environmental simulation guides the design of a building. Ecology gets a say in the architecture.',
+    you: 'You can trade one craft against the other on purpose.',
+    others: 'Something exists that neither field had made alone.'
+  },
+  {
+    title: 'Watch someone use it',
+    todo: 'Give it to a person and stay quiet. Change one thing because of what you saw, then watch again.',
+    eg: 'In <a href="https://worrydream.com/#!/InventingOnPrinciple" target="_blank" rel="noopener">Inventing on Principle</a>, Bret Victor argues that creators need an immediate connection to what they create. Shorten the wait between a change and its effect, and you can try more ideas.',
+    you: 'You can hear a problem without defending the work.',
+    others: 'It works for a person who has never met you.'
+  },
+  {
+    title: 'Let a second person change it',
+    todo: 'Hand over the files, the measurements and the attempts that failed. Go back later and ask what they did with them.',
+    eg: 'Paperfuge was described openly enough for the <a href="https://doi.org/10.1371/journal.pbio.3000251" target="_blank" rel="noopener">3D-Fuge</a> team to build on its principles for a different job.',
+    you: 'You can teach what you know through what you make.',
+    others: 'They can do something new, with or without you.'
+  }
+];
+const NOTES = 're-paths-notes';
+const blankNotes = () => MOVES.map(() => ({ text: '', share: false }));
+let notes = blankNotes();
+const savedNotes = store.get(NOTES);
+if (Array.isArray(savedNotes)) {
+  notes = notes.map((n, i) => {
+    const s = savedNotes[i] || {};
+    return { text: typeof s.text === 'string' ? s.text : '', share: s.share === true };
+  });
+}
+
+$('road').innerHTML = MOVES.map((m, i) => `
+  <li class="move">
+    <span class="move__n" aria-hidden="true">${i + 1}</span>
+    <div>
+      <h3>${m.title}</h3>
+      <p class="move__do">${m.todo}</p>
+      <p class="move__eg">${m.eg}</p>
+      <dl class="gains">
+        <div><dt class="label">What changes for you</dt><dd>${m.you}</dd></div>
+        <div><dt class="label">What changes for others</dt><dd>${m.others}</dd></div>
+      </dl>
+      <details${notes[i].text ? ' open' : ''}>
+        <summary>Private note</summary>
+        <textarea rows="3" data-note="${i}" aria-label="Private note for ${m.title}"></textarea>
+        <label class="tick"><input type="checkbox" data-share="${i}"> Include this in what I share</label>
+      </details>
+    </div>
+  </li>`).join('');
+
+function drawNotes() {
+  document.querySelectorAll('[data-note]').forEach(el => { el.value = notes[el.dataset.note].text; });
+  document.querySelectorAll('[data-share]').forEach(el => { el.checked = notes[el.dataset.share].share; });
+  drawPreview();
+}
+function sharedText() {
+  return MOVES.map((m, i) => notes[i].share && notes[i].text.trim() ? `${m.title}\n${notes[i].text.trim()}` : '')
+    .filter(Boolean).join('\n\n');
+}
+function drawPreview() {
+  const text = sharedText();
+  $('preview').textContent = text || 'Nothing yet. Write a note above and tick its box, and it will show up here for you to copy or save.';
+  $('copyNotes').disabled = $('saveNotes').disabled = !text;
+  $('copyNotes').style.opacity = $('saveNotes').style.opacity = text ? '' : '0.45';
+}
+let eraseArmed = false;
+function disarmErase() {
+  eraseArmed = false;
+  $('eraseNotes').textContent = 'Erase all my notes';
+}
+function notesChanged() {
+  disarmErase();
+  $('noteStatus').textContent = store.set(NOTES, notes) ? '' : 'This browser is not saving notes. Copy anything you want to keep.';
+  drawPreview();
+}
+$('road').addEventListener('input', e => {
+  const { note, share } = e.target.dataset;
+  if (note !== undefined) notes[note].text = e.target.value;
+  else if (share !== undefined) notes[share].share = e.target.checked;
+  else return;
+  notesChanged();
+});
+$('copyNotes').addEventListener('click', async () => {
+  $('noteStatus').textContent = await copyText(sharedText()) ? 'Copied.' : 'Copying was blocked. Select the text above, or save it as a file.';
+});
+$('saveNotes').addEventListener('click', () => {
+  const url = URL.createObjectURL(new Blob([sharedText() + '\n'], { type: 'text/plain' }));
+  const a = document.createElement('a');
+  a.href = url;
+  a.download = 'my-path.txt';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 1000);
+});
+$('eraseNotes').addEventListener('click', () => {
+  if (!eraseArmed) {
+    eraseArmed = true;
+    $('eraseNotes').textContent = 'Yes, erase them';
+    $('noteStatus').textContent = 'This removes all six notes from this browser. Press again to confirm.';
+    return;
+  }
+  disarmErase();
+  notes = blankNotes();
+  const ok = store.remove(NOTES);
+  drawNotes();
+  $('noteStatus').textContent = ok ? 'Your notes are erased.' : 'The notes are cleared from this page, but the browser blocked access to its storage.';
+});
+
+readLink();
+openDisc();
+drawNotes();
+</script>
+
+</body>
+</html>
